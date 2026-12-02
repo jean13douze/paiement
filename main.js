@@ -1,5 +1,6 @@
 const paymentButtons = document.querySelectorAll(".payment-button");
 const resultPanel = document.querySelector(".result-panel");
+const paymentOptions = document.querySelector(".payment-options");
 const loader = document.querySelector(".loader");
 const successMessage = document.querySelector(".success-message");
 const successDetail = document.querySelector(".success-detail");
@@ -17,6 +18,7 @@ function resetDemo() {
     button.disabled = false;
   });
   resultPanel.hidden = true;
+  paymentOptions.hidden = false;
   loader.hidden = true;
   successMessage.hidden = true;
 }
@@ -30,6 +32,7 @@ paymentButtons.forEach((button) => {
     successMessage.hidden = true;
     loader.hidden = false;
     resultPanel.hidden = false;
+    paymentOptions.hidden = true;
 
     resetTimeout = window.setTimeout(resetDemo, 10000);
     pendingPayment = window.setTimeout(() => {
