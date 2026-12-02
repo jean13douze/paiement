@@ -33,31 +33,6 @@
           <strong>1,50 <span>€</span></strong>
         </div>
 
-        <p class="method-label">Moyen de paiement</p>
-        <div class="payment-methods">
-          <button class="payment-button" type="button" data-method="Lydia">
-            <span class="payment-logo lydia-logo">
-              <img src="lydia.png" alt="">
-            </span>
-            <span class="payment-copy">
-              <strong>Continuer avec Lydia</strong>
-              <small>Paiement mobile</small>
-            </span>
-            <span class="button-arrow" aria-hidden="true">→</span>
-          </button>
-          <button class="payment-button" type="button" data-method="carte bancaire">
-            <span class="payment-logo card-logo">
-              <img src="cb.jpg" alt="">
-            </span>
-            <span class="payment-copy">
-              <strong>Continuer par carte</strong>
-              <small>Carte bancaire</small>
-            </span>
-            <span class="button-arrow" aria-hidden="true">→</span>
-          </button>
-        </div>
-
-
         <section class="result-panel" aria-live="polite" aria-atomic="true" hidden>
           <div class="loader" role="status" hidden>
             <span class="spinner" aria-hidden="true"></span>
@@ -73,6 +48,32 @@
             <p class="success-detail"></p>
           </div>
         </section>
+
+        <div class="payment-options">
+          <p class="method-label">Moyen de paiement</p>
+          <div class="payment-methods">
+            <button class="payment-button" type="button" data-method="Lydia">
+              <span class="payment-logo lydia-logo">
+                <img src="lydia.png" alt="">
+              </span>
+              <span class="payment-copy">
+                <strong>Continuer avec Lydia</strong>
+                <small>Paiement mobile</small>
+              </span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="payment-button" type="button" data-method="carte bancaire">
+              <span class="payment-logo card-logo">
+                <img src="cb.jpg" alt="">
+              </span>
+              <span class="payment-copy">
+                <strong>Continuer par carte</strong>
+                <small>Carte bancaire</small>
+              </span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
       </section>
     </main>
   </body>
