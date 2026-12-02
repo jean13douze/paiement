@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1769e0">
+    <meta name="description" content="Maquette de démonstration d'un parcours de paiement, sans transaction réelle.">
+    <title>Paiement</title>
+    <link rel="icon" href="lydia.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Accueil — Démo paiement">
+          <img src="lydia.png" alt="" class="brand-logo">
+          <span>Mon paiement</span>
+        </a>
+        <span class="demo-tag"><span aria-hidden="true"></span> Paiement</span>
+      </header>
+
+      <section class="checkout-card" aria-labelledby="page-title">
+        <div class="merchant-mark" aria-hidden="true">
+          <img src="lydia.png" alt="">
+        </div>
+        <p class="eyebrow">Récapitulatif</p>
+        <h1 id="page-title">Finalisez votre paiement</h1>
+        <p class="intro">Choisissez votre moyen de paiement préféré.</p>
+
+        <div class="price-panel" aria-label="Montant à payer : 1 euro et 50 centimes">
+          <span class="price-label">Montant à payer</span>
+          <strong>1,50 <span>€</span></strong>
+        </div>
+
+        <p class="method-label">Moyen de paiement</p>
+        <div class="payment-methods">
+          <button class="payment-button" type="button" data-method="Lydia">
+            <span class="payment-logo lydia-logo">
+              <img src="lydia.png" alt="">
+            </span>
+            <span class="payment-copy">
+              <strong>Continuer avec Lydia</strong>
+              <small>Paiement mobile</small>
+            </span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="payment-button" type="button" data-method="carte bancaire">
+            <span class="payment-logo card-logo">
+              <img src="cb.jpg" alt="">
+            </span>
+            <span class="payment-copy">
+              <strong>Continuer par carte</strong>
+              <small>Carte bancaire</small>
+            </span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+
+        <section class="result-panel" aria-live="polite" aria-atomic="true" hidden>
+          <div class="loader" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="loading-message">En attente de confirmation…</span>
+          </div>
+          <div class="success-message" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <path d="m13 24 7 7 15-15"></path>
+              </svg>
+            </div>
+            <h2>Paiement réussi !</h2>
+            <p class="success-detail"></p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

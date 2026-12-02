@@ -1,0 +1,44 @@
+const paymentButtons = document.querySelectorAll(".payment-button");
+const resultPanel = document.querySelector(".result-panel");
+const loader = document.querySelector(".loader");
+const successMessage = document.querySelector(".success-message");
+const successDetail = document.querySelector(".success-detail");
+const restartButton = document.querySelector(".restart-button");
+
+let pendingPayment;
+let resetTimeout;
+
+function resetDemo() {
+  window.clearTimeout(pendingPayment);
+  window.clearTimeout(resetTimeout);
+  pendingPayment = undefined;
+  resetTimeout = undefined;
+  paymentButtons.forEach((button) => {
+    button.disabled = false;
+  });
+  resultPanel.hidden = true;
+  loader.hidden = true;
+  successMessage.hidden = true;
+}
+
+paymentButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    paymentButtons.forEach((option) => {
+      option.disabled = true;
+    });
+
+    successMessage.hidden = true;
+    loader.hidden = false;
+    resultPanel.hidden = false;
+
+    resetTimeout = window.setTimeout(resetDemo, 10000);
+    pendingPayment = window.setTimeout(() => {
+      loader.hidden = true;
+      successMessage.hidden = false;
+      successDetail.textContent = `Paiement de 1,50 € fait avec ${button.dataset.method}.`;
+      pendingPayment = undefined;
+    }, 1400);
+  });
+});
+
+restartButton?.addEventListener("click", resetDemo);
